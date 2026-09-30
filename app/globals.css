@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@custom-variant hover-none (@media (hover: none));
+@custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
+
+@theme {
+  --color-electric: #5a2df2;
+  --color-electric-deep: #3f17c9;
+  --color-purple: #52338a;
+  --color-purple-light: #8f6fd6;
+  --color-night: #0f0820;
+  --color-night-soft: #1a0f38;
+  --color-blue: #007aa8;
+  --color-blue-light: #3897bb;
+  /* Rosa dos CTAs e só dos CTAs. Sobre fundo claro use o deep: o #ee7490
+     sai em 2.8:1 no branco e reprova no AA; o #c2445f fecha 4.9:1. */
+  --color-pink: #ee7490;
+  --color-pink-deep: #c2445f;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-deep: #1da851;
+  --color-lilac: #e9deef;
+  --color-paper: #f4f0f8;
+  --color-paper-deep: #e6dff0;
+  --color-ink: #1b1030;
+
+  --font-sans: var(--font-body, system-ui), system-ui, sans-serif;
+  --font-display: var(--font-archivo, "Arial Narrow"), "Arial Narrow",
+    system-ui, sans-serif;
+  --font-magic: var(--font-magic-local, Georgia), Georgia, serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-xs: 460px;
+  --breakpoint-sm: 560px;
+  --breakpoint-md: 640px;
+  --breakpoint-lg: 860px;
+  --breakpoint-nav: 900px;
+  --breakpoint-xl: 1200px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-reverse: marquee 44s linear infinite reverse;
+  --animate-twinkle: twinkle 3.2s var(--ease-in-out) infinite;
+  --animate-bob: bob 2.4s var(--ease-in-out) infinite;
+  --animate-holo: holo 6s linear infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-glitch: glitch 2.8s steps(1) infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes holo {
+  to {
+    background-position: 200% 50%;
+  }
+}
+@keyframes glitch {
+  0%,
+  86%,
+  100% {
+    transform: translate(0);
+    text-shadow: none;
+    clip-path: none;
+  }
+  88% {
+    transform: translate(-3px, 1px);
+    text-shadow:
+      3px 0 #ff3fd8,
+      -3px 0 #2fe6ff;
+    clip-path: inset(10% 0 55% 0);
+  }
+  90% {
+    transform: translate(3px, -1px);
+    text-shadow:
+      -3px 0 #ff3fd8,
+      3px 0 #2fe6ff;
+    clip-path: inset(50% 0 12% 0);
+  }
+  92% {
+    transform: translate(-1px, 0);
+    text-shadow:
+      2px 0 #ff3fd8,
+      -2px 0 #2fe6ff;
+    clip-path: none;
+  }
+}
+
+@utility holo-fill {
+  background-image: linear-gradient(
+    115deg,
+    #ff7ad9 0%,
+    #ffd36e 14%,
+    #7dffb2 28%,
+    #6ee7ff 42%,
+    #8a7bff 56%,
+    #ff7ad9 70%,
+    #ffd36e 84%,
+    #7dffb2 100%
+  );
+  background-size: 200% 100%;
+}
+
+@utility text-outline {
+  -webkit-text-stroke: 1.5px currentColor;
+  color: transparent;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  :root {
+    --gutter: clamp(1rem, 4vw, 3rem);
+    --shell: min(100% - var(--gutter) * 2, 1240px);
+    --shell-wide: min(100% - var(--gutter) * 2, 1480px);
+    --header-h: 64px;
+  }
+
+  @media (width >= 900px) {
+    :root {
+      --header-h: 84px;
+    }
+  }
+
+  html {
+    /* clip no lugar de hidden: hidden transformaria o elemento em caixa de
+       rolagem e quebraria o position: sticky das seções. */
+    overflow-x: clip;
+    background: var(--color-paper);
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent, var(--color-electric));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-electric);
+    color: #fff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+}

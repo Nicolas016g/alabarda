@@ -1,0 +1,38 @@
+LOGOS DAS MARCAS CLIENTES
+=========================
+
+O que entra aqui: o logo de cada marca atendida, em arquivo SEM FUNDO.
+Esta e a pasta unica das logos. Nao espalhe logo nova em outra pasta.
+
+FORMATO
+  SVG (preferido) ou PNG/WEBP com transparencia. Fundo branco no arquivo vira
+  um quadrado branco no card: o card da grade e sempre preto.
+  Altura util de pelo menos 200px no PNG/WEBP.
+  Uma cor chapada funciona melhor: por padrao o site pinta o logo de branco
+  (filter no CSS) para ele fechar com o fundo preto da grade.
+  Se o logo precisa manter as cores originais, veja "logoOriginal" abaixo.
+
+FORMATO DA ARTE
+  O card da grade e mais alto que largo (4/5). Logo muito horizontal encaixa
+  pela largura e sai como uma tira fina. Se a marca tiver versao empilhada,
+  prefira ela. Evite tambem moldura sobrando em volta da arte: o card encaixa
+  o arquivo inteiro, entao margem no arquivo vira logo menor na tela.
+
+NOME DO ARQUIVO
+  O slug da marca, em minusculas e com hifen. Exemplos:
+    lellis.svg
+    renault-diniz.svg
+    grande-lar.svg
+
+COMO ATIVAR
+  1) Card da grade de /portfolio (e o card "Veja tambem"):
+     em  data/cases.ts,  no case da marca:
+        logo: "/assets/portfolio/logos/grande-lar.svg",
+        logoOriginal: true,   // so se o logo deve manter as cores originais
+
+  2) Marca da roleta de /portfolio:
+     em  data/brands.ts,  na marca:
+        { name: "Grande Lar", segment: "Imobiliaria", logo: "/assets/portfolio/logos/grande-lar.svg" },
+
+Enquanto o campo "logo" nao existir, o card da grade cai na imagem de capa do
+case e a roleta desenha um placeholder com o nome da marca. Nada quebra.

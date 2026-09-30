@@ -1,0 +1,51 @@
+BLANK MAGIC: FONTE DE DISPLAY
+=============================
+
+INSTALADA E EM USO.  Arquivo: blank-magic.ttf  (45 KB)
+
+COMO ELA ENTRA
+  Por next/font/local, declarada em  lib/fonts.ts, nao por @font-face.
+  O Next hospeda o arquivo com hash e cache imutavel, faz PRELOAD (ela comeca
+  a baixar junto com o HTML, nao depois do CSS) e gera um fallback com
+  metricas ajustadas. Isso importa aqui porque ela so aparece em texto
+  gigante: sem o ajuste, a troca de fonte empurraria o layout inteiro.
+
+  No CSS voce nunca chama a fonte pelo nome. Use o token:
+      font-family: var(--font-magic);
+      font-weight: 400;
+
+ONDE ELA APARECE (so os momentos grandes: fonte de display morre no pequeno)
+  1. "Vamos conversar"        secao Quem Somos, na home
+  2. Statement do manifesto   pagina /sobre, sobre a foto
+  3. Menu aberto no celular   os links em tamanho grande
+
+PESO: SEMPRE 400
+  A fonte tem um peso so (Regular / usWeightClass 400). Pedir 600 ou 700 faz
+  o navegador engordar os contornos por conta propria: negrito sintetico, que
+  em fonte de display fica sujo. Se precisar de mais presenca, aumente o
+  tamanho, nao o peso.
+
+O QUE JA FOI CONFERIDO NO ARQUIVO
+  Familia .......... Blank Magic / Regular  (PostScript: BlankMagic-Regular)
+  Glifos ........... 198
+  Acentos PT-BR .... TODOS presentes. Importa: o menu escreve "Servicos",
+                     "Portfolio" e "Area do Cliente" nesta fonte. Sem os
+                     acentos, o navegador iria buscar essas letras em outra
+                     fonte e o menu sairia remendado.
+  Detalhe tecnico .. e um OpenType de contornos CFF com extensao .ttf (comum).
+                     O Next identifica sozinho; nao precisa renomear.
+
+SE TROCAR O ARQUIVO UM DIA
+  Mantenha o nome  blank-magic.ttf  e RECONFIRA a cobertura de acentos antes
+  de publicar. E o unico jeito de saber se o menu vai sair inteiro.
+
+OTIMIZACAO OPCIONAL (nao urgente)
+  Converter para woff2 cortaria o arquivo pela metade (~22 KB). Como ela esta
+  no preload, e um ganho real, ainda que pequeno. Da para converter em
+  https://transfonter.org (marque woff2, subset Latin). Depois e so trocar a
+  extensao no  src  de lib/fonts.ts.
+
+LICENCA
+  Blank Magic e fonte comercial. Confirme que a licenca da agencia cobre uso
+  em WEBSITE (webfont). Varias licencas cobrem so impresso/arte. Publicar
+  sem a licenca web e uso indevido.
