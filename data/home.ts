@@ -2,6 +2,7 @@ import { site } from "@/data/site";
 
 export const nav = {
   left: [
+    { label: "Portfólio", href: "/portfolio" },
     { label: "Serviços", href: "/servicos" },
   ],
   right: [
@@ -287,6 +288,7 @@ export const footer = {
       title: "Navegação",
       links: [
         { label: "Início", href: "/" },
+        { label: "Portfólio", href: "/portfolio" },
         { label: "Serviços", href: "/servicos" },
         { label: "Equipe", href: "/equipe" },
         { label: "Contato", href: "/contato" },
