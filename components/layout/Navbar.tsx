@@ -67,7 +67,7 @@ export function Navbar() {
       >
         <nav className="mx-auto grid h-(--header-h) w-(--shell-wide) grid-cols-[1fr_auto_1fr] items-center">
           <ul className="hidden items-center justify-around nav:flex">
-            {links.slice(0, 2).map((l) => (
+            {nav.left.map((l) => (
               <NavLink key={l.href} href={l.href} active={isActive(l.href)}>
                 {l.label}
               </NavLink>
@@ -89,7 +89,7 @@ export function Navbar() {
             <AMark className="size-9 nav:size-11" />
           </Link>
           <ul className="hidden items-center justify-around nav:flex">
-            {links.slice(2).map((l) => (
+            {nav.right.map((l) => (
               <NavLink key={l.href} href={l.href} active={isActive(l.href)}>
                 {l.label}
               </NavLink>

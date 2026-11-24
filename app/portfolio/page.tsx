@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Portfólio",
   description,
   alternates: { canonical: "/portfolio" },
+  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     title: "Portfólio | Alabarda",
