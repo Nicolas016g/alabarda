@@ -5,7 +5,6 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { GooFilter } from "@/components/art/Drips";
 import { Analytics } from "@/components/util/Analytics";
-import { Cursor } from "@/components/util/Cursor";
 import { Preloader } from "@/components/util/Preloader";
 import { Providers } from "./providers";
 import { site } from "@/data/site";
@@ -69,7 +68,6 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
           <FloatingActions />
-          <Cursor />
         </Providers>
         <Analytics />
       </body>

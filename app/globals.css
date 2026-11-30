@@ -193,13 +193,6 @@
     color: #fff;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    html.has-cursor,
-    html.has-cursor * {
-      cursor: none !important;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

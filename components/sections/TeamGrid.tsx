@@ -104,7 +104,6 @@ function Tile({
     <motion.button
       type="button"
       onClick={() => onOpen(member.slug)}
-      data-cursor={teamSection.profile.cursor}
       aria-label={`${member.name}, ${member.role}`}
       className="group relative block text-left"
       initial="hidden"

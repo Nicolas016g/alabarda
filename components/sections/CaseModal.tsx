@@ -81,7 +81,7 @@ export function CaseModal({
                 alt={item.cover.alt}
                 width={item.cover.width}
                 height={item.cover.height}
-                sizes="(min-width: 860px) 40vw, 90vw"
+                unoptimized
                 className="h-auto max-h-[72svh] w-full object-contain"
               />
             </div>
@@ -154,7 +154,7 @@ export function CaseModal({
                         alt={g.alt}
                         width={g.width}
                         height={g.height}
-                        sizes="(min-width: 860px) 16vw, 45vw"
+                        unoptimized
                         className="h-auto w-full transition-transform duration-700 hover:scale-105"
                       />
                     </li>

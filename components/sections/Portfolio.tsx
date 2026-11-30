@@ -103,7 +103,6 @@ function LogoTile({ item, onOpen }: { item: CoveredCase; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      data-cursor={portfolioSection.open}
       aria-label={`${portfolioSection.open}: ${item.name}`}
       className="group relative block aspect-square w-full overflow-hidden bg-night-soft text-left"
     >
@@ -111,8 +110,9 @@ function LogoTile({ item, onOpen }: { item: CoveredCase; onOpen: () => void }) {
         src={item.cover.src}
         alt=""
         fill
+        quality={90}
         sizes="(min-width: 860px) 25vw, (min-width: 640px) 33vw, 50vw"
-        className="scale-105 object-cover blur-[3px] brightness-[0.34] saturate-[0.8] transition-[scale,filter] duration-[1.2s] ease-out group-hover:scale-110 group-hover:blur-none group-hover:brightness-[0.6] group-hover:saturate-100"
+        className="scale-105 object-cover brightness-[0.34] saturate-[0.8] transition-[scale,filter] duration-[1.2s] ease-out group-hover:scale-110 group-hover:brightness-[0.6] group-hover:saturate-100"
       />
       <div className="absolute inset-0 bg-electric/25 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0" />
       <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

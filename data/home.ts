@@ -32,7 +32,6 @@ export const teamSection = {
   eyebrow: "Quem compõe",
   title: "A equipe",
   profile: {
-    cursor: "Ver",
     close: "Fechar",
     since: "Na Alabarda desde",
     bio: "Trajetória",
