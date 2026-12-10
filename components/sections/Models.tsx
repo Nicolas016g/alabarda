@@ -9,7 +9,7 @@ import { models } from "@/data/models";
 
 const CX = 200;
 const CY = 200;
-const R = 132;
+const R = 104;
 const GAP = 16;
 const N = models.recurring.steps.length;
 const TIP_W = 244;
@@ -25,7 +25,7 @@ const arcs = models.recurring.steps.map((step, i) => {
   const end = (i + 1) * (360 / N) - GAP / 2;
   const [sx, sy] = polar(start, R);
   const [ex, ey] = polar(end, R);
-  const [lx, ly] = polar((start + end) / 2, R + 34);
+  const [lx, ly] = polar((start + end) / 2, R + 56);
   return {
     ...step,
     i,
@@ -62,8 +62,15 @@ function useSteps() {
     const pos = anchor(box.current, node);
     if (pos) setActive({ i, pos });
   };
+  const toggle = (i: number, node: HTMLElement) => {
+    setActive((current) => {
+      if (current?.i === i) return null;
+      const pos = anchor(box.current, node);
+      return pos ? { i, pos } : null;
+    });
+  };
   const hide = () => setActive(null);
-  return { box, active, show, hide };
+  return { box, active, show, toggle, hide };
 }
 
 const PANEL =
@@ -80,12 +87,14 @@ export function Models() {
     box: ringBox,
     active: ringActive,
     show: showRing,
+    toggle: toggleRing,
     hide: hideRing,
   } = useSteps();
   const {
     box: lineBox,
     active: lineActive,
     show: showLine,
+    toggle: toggleLine,
     hide: hideLine,
   } = useSteps();
 
@@ -139,7 +148,7 @@ export function Models() {
             <div
               ref={ringBox}
               onMouseLeave={hideRing}
-              className="relative mx-auto mt-auto aspect-square w-[min(100%,400px)]"
+              className="relative mx-auto mt-auto aspect-square w-[min(100%,380px)]"
             >
               <svg
                 viewBox="0 0 400 400"
@@ -193,10 +202,10 @@ export function Models() {
 
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 m-auto flex size-[42%] flex-col items-center justify-center gap-1 text-center"
+                className="pointer-events-none absolute inset-0 m-auto flex size-[38%] flex-col items-center justify-center gap-1 text-center"
               >
                 <Sparkle className="absolute -top-1 right-[18%] size-4 text-paper/60 animate-twinkle" />
-                <span className="font-display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-none text-(--accent)">
+                <span className="font-display text-[clamp(1.6rem,4vw,2.6rem)] font-bold leading-none text-(--accent)">
                   {recurring.badge}
                 </span>
                 <span className={`${LABEL} text-[0.55rem] text-paper/50`}>
@@ -213,7 +222,7 @@ export function Models() {
                     style={{ left: `${a.left}%`, top: `${a.top}%` }}
                     onMouseEnter={(e) => showRing(a.i, e.currentTarget)}
                     onFocus={(e) => showRing(a.i, e.currentTarget)}
-                    onClick={(e) => showRing(a.i, e.currentTarget)}
+                    onClick={(e) => toggleRing(a.i, e.currentTarget)}
                     onBlur={hideRing}
                     aria-label={`${a.title}: ${a.desc}`}
                     className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-0.5 px-2 py-1 leading-[1.1] transition-transform duration-300 ${on ? "scale-105" : ""}`}
@@ -281,10 +290,10 @@ export function Models() {
                         type="button"
                         onMouseEnter={(e) => showLine(i, e.currentTarget)}
                         onFocus={(e) => showLine(i, e.currentTarget)}
-                        onClick={(e) => showLine(i, e.currentTarget)}
+                        onClick={(e) => toggleLine(i, e.currentTarget)}
                         onBlur={hideLine}
                         aria-label={`${s.phase}, ${s.title}: ${s.desc}`}
-                        className="relative flex flex-col items-center gap-1 pt-12 text-center"
+                        className="relative flex flex-col items-center gap-1 px-1 pt-12 text-center"
                       >
                         <span
                           aria-hidden
@@ -296,7 +305,7 @@ export function Models() {
                           {s.phase}
                         </span>
                         <span
-                          className={`font-display text-[clamp(0.78rem,1vw,0.9rem)] font-bold uppercase tracking-[0.08em] transition-colors duration-300 ${on ? "text-paper" : "text-paper/55"}`}
+                          className={`font-display text-[clamp(0.7rem,1vw,0.9rem)] font-bold uppercase tracking-[0.08em] transition-colors duration-300 ${on ? "text-paper" : "text-paper/55"}`}
                         >
                           {s.title}
                         </span>
@@ -360,7 +369,7 @@ function PanelHead({
       >
         {index}
       </span>
-      <div className="flex flex-col gap-2 pr-20">
+      <div className="flex flex-col gap-2 pr-16 sm:pr-20">
         <span
           className={`${LABEL} inline-flex items-center gap-2 text-paper/60`}
         >

@@ -150,7 +150,10 @@ export function HoloCanvas({
     const start = performance.now();
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const isCoarse =
+        window.matchMedia("(pointer: coarse)").matches ||
+        window.innerWidth < 860;
+      const dpr = Math.min(window.devicePixelRatio || 1, isCoarse ? 0.85 : 1.5);
       const { width, height } = canvas.getBoundingClientRect();
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));

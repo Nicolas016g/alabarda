@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { LegalDoc as Doc } from "@/data/legal";
 
-const TEXT = "text-[clamp(0.95rem,1.15vw,1.02rem)] leading-[1.7] text-[#333]";
+const TEXT =
+  "text-[clamp(0.95rem,1.15vw,1.02rem)] leading-[1.7] text-[#333] [overflow-wrap:anywhere]";
 
 export function LegalDoc({ doc }: { doc: Doc }) {
   const num = (i: number) => String(i + 1).padStart(2, "0");

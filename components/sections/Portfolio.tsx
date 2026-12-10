@@ -28,7 +28,11 @@ export function Portfolio({ full = false }: { full?: boolean }) {
   return (
     <section
       data-nav="dark"
-      className="relative overflow-hidden bg-night pt-[clamp(9rem,16vw,12rem)] pb-[clamp(4rem,8vw,6rem)] text-paper"
+      className={`relative overflow-hidden bg-night pb-[clamp(4rem,8vw,6rem)] text-paper ${
+        full
+          ? "pt-[calc(var(--header-h)+clamp(2.5rem,6vw,4.5rem))]"
+          : "pt-[clamp(9rem,16vw,12rem)]"
+      }`}
     >
       {!full && <Drips seed={5} count={24} className="z-10 text-electric" />}
       <div
@@ -52,13 +56,13 @@ export function Portfolio({ full = false }: { full?: boolean }) {
           {list.map((c, i) => (
             <motion.li
               key={c.slug}
-              initial={{ opacity: 0, scale: 0.96 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.8,
-                delay: (i % 4) * 0.08,
+                duration: 0.65,
+                delay: (i % 4) * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -103,8 +107,9 @@ function LogoTile({ item, onOpen }: { item: CoveredCase; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
+      data-cursor="Ver"
       aria-label={`${portfolioSection.open}: ${item.name}`}
-      className="group relative block aspect-square w-full overflow-hidden bg-night-soft text-left"
+      className="group relative block aspect-square w-full overflow-hidden bg-night-soft text-left active:scale-[0.99] transition-transform duration-200"
     >
       <Image
         src={item.cover.src}
@@ -112,10 +117,10 @@ function LogoTile({ item, onOpen }: { item: CoveredCase; onOpen: () => void }) {
         fill
         quality={90}
         sizes="(min-width: 860px) 25vw, (min-width: 640px) 33vw, 50vw"
-        className="scale-105 object-cover brightness-[0.34] saturate-[0.8] transition-[scale,filter] duration-[1.2s] ease-out group-hover:scale-110 group-hover:brightness-[0.6] group-hover:saturate-100"
+        className="scale-105 object-cover brightness-[0.28] saturate-[0.75] blur-[1.5px] transition-[scale,filter] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:brightness-[0.58] group-hover:saturate-100 group-hover:blur-0"
       />
       <div className="absolute inset-0 bg-electric/25 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0" />
-      <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
       <div className="absolute inset-0 flex items-center justify-center p-[14%] transition-transform duration-700 ease-out group-hover:-translate-y-[6%] group-hover:scale-[1.04]">
         {logo ? (
@@ -145,7 +150,7 @@ function LogoTile({ item, onOpen }: { item: CoveredCase; onOpen: () => void }) {
           [ {portfolioSection.open} ]
         </span>
       </div>
-      <span className="pointer-events-none absolute inset-2 border border-paper/0 transition-[border-color] duration-500 group-hover:border-paper/40" />
+      <span className="pointer-events-none absolute inset-3 border border-paper/0 transition-[inset,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:inset-2 group-hover:border-paper/45" />
     </button>
   );
 }

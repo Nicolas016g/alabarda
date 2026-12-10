@@ -48,7 +48,7 @@ export function FloatingActions() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[70] flex flex-col items-center gap-3 md:right-6 md:bottom-6"
+          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[70] flex flex-col items-center gap-2.5 md:right-6 md:bottom-6 md:gap-3"
         >
           <AnimatePresence>
             {showTop && (
@@ -62,10 +62,10 @@ export function FloatingActions() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className={`group grid size-11 place-items-center rounded-full border transition-colors duration-500 ${
+                className={`group grid size-10 place-items-center rounded-full border backdrop-blur-sm transition-colors duration-500 md:size-11 ${
                   dark
-                    ? "border-paper/50 text-paper hover:border-paper"
-                    : "border-electric/50 text-electric hover:border-electric"
+                    ? "border-paper/50 bg-night/60 text-paper hover:border-paper"
+                    : "border-electric/50 bg-paper/75 text-electric hover:border-electric"
                 }`}
               >
                 <ArrowUp className="size-4 transition-transform duration-500 ease-out group-hover:-translate-y-0.5" />
@@ -79,9 +79,9 @@ export function FloatingActions() {
             rel="noopener noreferrer"
             aria-label={floating.whatsapp.label}
             title={floating.whatsapp.label}
-            className="group grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-[0_10px_30px_-10px_rgba(15,8,32,0.55)] transition-colors duration-500 hover:bg-whatsapp-deep"
+            className="group grid size-12 place-items-center rounded-full bg-whatsapp text-white shadow-[0_10px_30px_-10px_rgba(15,8,32,0.55)] transition-colors duration-500 hover:bg-whatsapp-deep md:size-14"
           >
-            <WhatsAppIcon className="size-6 transition-transform duration-500 ease-out group-hover:scale-110" />
+            <WhatsAppIcon className="size-5 transition-transform duration-500 ease-out group-hover:scale-110 md:size-6" />
           </a>
         </motion.div>
       )}

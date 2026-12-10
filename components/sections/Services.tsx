@@ -22,13 +22,13 @@ export function Services() {
 
       <div
         aria-hidden
-        className="absolute top-[max(14%,8rem)] left-[3%] hidden h-[min(72svh,46rem)] lg:block xl:left-[6%]"
+        className="absolute top-[max(14%,8rem)] left-[clamp(0.75rem,3vw,4.5rem)] hidden h-[min(72svh,46rem)] xl:block"
       >
         <Halberd className="h-full w-auto -scale-x-100 text-paper drop-shadow-[0_0_28px_rgba(160,140,255,0.8)]" />
       </div>
       <div
         aria-hidden
-        className="absolute top-[max(14%,8rem)] right-[3%] hidden h-[min(72svh,46rem)] lg:block xl:right-[6%]"
+        className="absolute top-[max(14%,8rem)] right-[clamp(0.75rem,3vw,4.5rem)] hidden h-[min(72svh,46rem)] xl:block"
       >
         <Halberd className="h-full w-auto text-paper drop-shadow-[0_0_28px_rgba(160,140,255,0.8)]" />
       </div>
@@ -45,11 +45,11 @@ export function Services() {
         </p>
       </header>
 
-      <ul className="relative mx-auto mt-6 grid w-(--shell) max-w-[17rem] grid-cols-1 justify-center gap-6 sm:max-w-none sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:w-fit lg:grid-cols-[repeat(3,auto)] lg:gap-x-[clamp(1rem,2vw,2rem)] lg:gap-y-4">
+      <ul className="relative mx-auto mt-6 grid w-(--shell) max-w-[19rem] grid-cols-1 justify-center gap-6 xs:max-w-[36rem] xs:grid-cols-2 xs:gap-5 lg:w-fit lg:max-w-none lg:grid-cols-[repeat(3,auto)] lg:gap-x-[clamp(1rem,2vw,2rem)] lg:gap-y-4">
         {servicesSection.cards.map((card) => (
           <li
             key={card.title}
-            className="aspect-[5/8] lg:h-[clamp(20rem,calc((100svh-var(--header-h)-9rem)/2),25rem)]"
+            className="aspect-[5/8] lg:h-[clamp(19rem,calc((100svh-var(--header-h)-9rem)/2),24rem)]"
           >
             <TarotCard card={card} />
           </li>
@@ -89,9 +89,10 @@ function TarotCard({ card }: { card: ServiceCard }) {
         onClick={() => setFlipped((v) => !v)}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
+        data-cursor={flipped ? "Voltar" : "Virar"}
         aria-pressed={flipped}
         aria-label={`${card.title}: ${flipped ? servicesSection.backLabel : servicesSection.flipLabel}`}
-        className="group relative block size-full text-left transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transform-style:preserve-3d]"
+        className="group relative block size-full text-left transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transform-style:preserve-3d] active:scale-[0.985]"
       >
         <div
           className="relative size-full transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] [transform-style:preserve-3d]"
@@ -106,7 +107,7 @@ function TarotCard({ card }: { card: ServiceCard }) {
 }
 
 const FACE =
-  "@container absolute inset-0 overflow-hidden rounded-[12px] border border-[#a996ff]/70 shadow-[0_20px_60px_-20px_rgba(90,45,242,0.9)] [backface-visibility:hidden]";
+  "@container absolute inset-0 overflow-hidden rounded-[12px] border border-[#a996ff]/70 shadow-[0_20px_60px_-20px_rgba(90,45,242,0.9)] transition-[border-color,box-shadow] duration-500 group-hover:border-[#cbbdff] group-hover:shadow-[0_26px_70px_-18px_rgba(90,45,242,0.95)] [backface-visibility:hidden]";
 
 function Frame() {
   return (

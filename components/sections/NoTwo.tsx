@@ -15,7 +15,7 @@ export function NoTwo({ spill = true }: { spill?: boolean }) {
       <div className="mx-auto flex w-(--shell-wide) items-center justify-center gap-[clamp(0.5rem,3vw,3rem)]">
         <Flourish
           seed={21}
-          className="hidden w-[clamp(8rem,22vw,20rem)] shrink text-electric md:block"
+          className="hidden w-[clamp(8rem,22vw,20rem)] shrink text-electric lg:block"
         />
         <div className="flex flex-col items-center text-center">
           <h2 className="text-[clamp(1.9rem,4.4vw,3.8rem)] leading-[1.02]">
@@ -23,10 +23,14 @@ export function NoTwo({ spill = true }: { spill?: boolean }) {
               <motion.span
                 key={line}
                 className="block"
-                initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.9, delay: i * 0.18 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.75,
+                  delay: i * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               >
                 {line}
               </motion.span>
@@ -39,7 +43,7 @@ export function NoTwo({ spill = true }: { spill?: boolean }) {
         <Flourish
           seed={34}
           flip
-          className="hidden w-[clamp(8rem,22vw,20rem)] shrink text-electric md:block"
+          className="hidden w-[clamp(8rem,22vw,20rem)] shrink text-electric lg:block"
         />
       </div>
       {spill && (

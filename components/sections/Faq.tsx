@@ -15,7 +15,7 @@ export function Faq() {
     <section
       id="perguntas"
       data-nav="light"
-      className="relative bg-paper pt-[clamp(5rem,10vw,8rem)] pb-[clamp(10rem,18vw,14rem)] text-electric"
+      className="relative bg-paper pt-[clamp(5rem,10vw,8rem)] pb-[clamp(5rem,12vw,10rem)] text-electric"
     >
       <header className="mx-auto flex w-(--shell) flex-col items-center text-center">
         <OrnateTitle
@@ -57,17 +57,17 @@ export function Faq() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="group flex w-full items-center gap-5 py-5 text-left md:py-6"
+                    className="group -mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-sm px-2 py-5 text-left transition-colors duration-200 hover:bg-electric/[0.03] sm:gap-5 md:py-6"
                   >
                     <span className="font-display text-[0.72rem] font-semibold text-electric/60">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex-1 font-display text-[clamp(1rem,1.6vw,1.25rem)] font-bold text-ink transition-colors group-hover:text-electric">
+                    <span className="flex-1 font-display text-[clamp(1rem,1.6vw,1.25rem)] font-bold text-ink transition-colors duration-200 group-hover:text-electric">
                       {item.q}
                     </span>
                     <span
                       aria-hidden
-                      className={`relative size-5 shrink-0 transition-transform duration-500 ${isOpen ? "rotate-[135deg]" : ""}`}
+                      className={`relative size-5 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-[135deg]" : ""}`}
                     >
                       <span className="absolute top-1/2 left-0 h-[1.5px] w-full -translate-y-1/2 bg-electric" />
                       <span className="absolute top-0 left-1/2 h-full w-[1.5px] -translate-x-1/2 bg-electric" />
@@ -81,10 +81,10 @@ export function Faq() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[62ch] pb-6 pl-10 text-[0.95rem] leading-relaxed text-ink/75">
+                      <p className="max-w-[62ch] pb-6 pl-7 text-[0.95rem] leading-relaxed text-ink/75 sm:pl-10">
                         {item.a}
                       </p>
                     </motion.div>

@@ -3,6 +3,7 @@ import { archivo, blankMagic, workSans } from "@/lib/fonts";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import { GooFilter } from "@/components/art/Drips";
 import { Analytics } from "@/components/util/Analytics";
 import { Preloader } from "@/components/util/Preloader";
@@ -63,6 +64,7 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <GooFilter />
         <Providers>
+          <CustomCursor />
           <Preloader />
           <Navbar />
           <main>{children}</main>

@@ -73,7 +73,7 @@ export function TeamProfile({
         <AnimatePresence mode="wait" initial={false}>
           <motion.article
             key={member.slug}
-            className="mx-auto grid min-h-full w-(--shell) grid-cols-1 items-center gap-[clamp(2rem,5vw,5rem)] py-[calc(var(--header-h)+1.5rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
+            className="mx-auto grid min-h-full w-(--shell) grid-cols-1 items-center gap-[clamp(2rem,5vw,5rem)] pt-[calc(var(--header-h)+1.5rem)] pb-24 sm:pb-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:py-[calc(var(--header-h)+1.5rem)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -101,7 +101,7 @@ export function TeamProfile({
                   />
                 </div>
               </div>
-              <Sparkle className="absolute -top-4 -right-4 size-8 text-paper" />
+              <Sparkle className="absolute -top-3 -right-2 size-8 text-paper sm:-top-4 sm:-right-4" />
               <figcaption className="mt-3 flex justify-between font-display text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-paper/60">
                 <span>{teamSection.eyebrow}</span>
                 <span>
@@ -214,7 +214,7 @@ function StepButton({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex flex-col gap-1 ${isNext ? "items-end text-right" : "items-start text-left"}`}
+      className={`group flex min-w-0 flex-col gap-1 ${isNext ? "items-end text-right" : "items-start text-left"}`}
     >
       <span className="font-display text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-paper/60">
         {isNext ? `${labels.next} →` : `← ${labels.previous}`}

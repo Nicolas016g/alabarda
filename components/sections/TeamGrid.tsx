@@ -24,12 +24,12 @@ export function TeamGrid() {
     <section
       id="equipe"
       data-nav="light"
-      className="relative h-svh min-h-[34rem] overflow-hidden bg-paper-deep pt-(--header-h)"
+      className="relative min-h-svh overflow-hidden bg-paper-deep pt-(--header-h) lg:h-svh lg:min-h-[34rem]"
       aria-label={teamSection.title}
     >
       <h1 className="sr-only">{teamSection.title}</h1>
       <div
-        className="grid h-full grid-cols-3 grid-rows-3"
+        className="grid grid-cols-2 lg:h-full lg:grid-cols-3 lg:grid-rows-3"
         onPointerEnter={() => setHovering(true)}
         onPointerLeave={() => setHovering(false)}
       >
@@ -37,7 +37,7 @@ export function TeamGrid() {
           i === CENTER ? (
             <div
               key="center"
-              className="relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-electric text-paper"
+              className="relative col-span-2 order-first flex flex-col items-center justify-center gap-3 overflow-hidden bg-electric py-10 text-paper lg:col-span-1 lg:order-none lg:py-0"
             >
               <StarField count={10} seed={23} className="text-paper/70" />
               <AMark className="size-[clamp(2.5rem,6vw,4.5rem)] animate-glitch" />
@@ -104,8 +104,9 @@ function Tile({
     <motion.button
       type="button"
       onClick={() => onOpen(member.slug)}
+      data-cursor="Perfil"
       aria-label={`${member.name}, ${member.role}`}
-      className="group relative block text-left"
+      className="group relative block aspect-[3/4] text-left lg:aspect-auto"
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.2 }}
@@ -147,18 +148,18 @@ function Tile({
               width={720}
               height={960}
               sizes="(min-width: 860px) 34vw, 50vw"
-              className={`absolute top-[6%] left-1/2 h-[190%] w-auto max-w-none -translate-x-1/2 object-contain grayscale contrast-110 transition-[filter,scale] duration-700 ease-out group-hover:scale-105 ${
+              className={`absolute top-[6%] left-1/2 h-[145%] w-auto max-w-none -translate-x-1/2 object-contain grayscale contrast-110 transition-[filter,scale] duration-700 ease-out group-hover:scale-105 sm:h-[160%] lg:h-[190%] ${
                 member.slug === "nicolas" ? "brightness-[2.4] opacity-60" : ""
               }`}
             />
           </motion.div>
         </AnimatePresence>
         <div className="pointer-events-none absolute inset-0 bg-electric opacity-0 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-100" />
-        <span className="absolute inset-x-0 bottom-0 flex translate-y-2 flex-col gap-0.5 bg-gradient-to-t from-ink/80 to-transparent p-3 pt-10 text-paper opacity-0 transition-[opacity,translate] duration-500 group-hover:translate-y-0 group-hover:opacity-100 max-lg:translate-y-0 max-lg:bg-none max-lg:p-2 max-lg:opacity-100">
-          <span className="font-display text-[clamp(0.62rem,1.1vw,0.95rem)] font-bold uppercase leading-tight tracking-[0.04em] max-lg:text-ink">
+        <span className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-gradient-to-t from-night/90 via-night/55 to-transparent p-3 pt-10 text-paper transition-[opacity,translate] duration-500 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+          <span className="font-display text-[clamp(0.75rem,1.1vw,0.95rem)] font-bold uppercase leading-tight tracking-[0.04em]">
             {member.name}
           </span>
-          <span className="text-[0.7rem] text-paper/75 max-lg:hidden">
+          <span className="line-clamp-1 text-[0.7rem] text-paper/80">
             {member.role}
           </span>
         </span>

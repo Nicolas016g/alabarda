@@ -40,18 +40,18 @@ export function Unique() {
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center overflow-hidden">
         <StarField count={34} seed={3} className="text-paper/80" />
         <motion.div
-          className="relative flex w-full items-center justify-center gap-[clamp(0.25rem,1.5vw,1.5rem)] px-(--gutter) max-md:flex-col"
+          className="relative flex w-full flex-col items-center justify-center gap-[clamp(0.25rem,1.5vw,1.5rem)] px-(--gutter) lg:flex-row"
           style={{ scale: zoom, rotate: tilt }}
         >
           <motion.span
             aria-hidden
-            className="font-display text-[clamp(2.2rem,7vw,7.4rem)] leading-none font-extrabold whitespace-nowrap uppercase tracking-[-0.03em]"
+            className="font-display text-[clamp(2rem,5.8vw,7rem)] leading-none font-extrabold whitespace-nowrap uppercase tracking-[-0.03em]"
             style={{ x: leftX }}
           >
             {unique.lead}
           </motion.span>
           <motion.div
-            className="relative h-[clamp(9rem,26vw,22rem)] shrink-0 max-md:order-first max-md:h-[30svh]"
+            className="relative order-first h-[28svh] shrink-0 lg:order-none lg:h-[clamp(9rem,24vw,22rem)]"
             style={{ y: halberdY, rotate: halberdRotate }}
           >
             <Halberd className="h-full w-auto drop-shadow-[0_0_24px_rgba(255,255,255,0.55)]" />
@@ -60,14 +60,14 @@ export function Unique() {
           </motion.div>
           <motion.span
             aria-hidden
-            className="font-display text-[clamp(2.2rem,7vw,7.4rem)] leading-none font-extrabold whitespace-nowrap uppercase tracking-[-0.03em]"
+            className="font-display text-[clamp(2rem,5.8vw,7rem)] leading-none font-extrabold whitespace-nowrap uppercase tracking-[-0.03em]"
             style={{ x: rightX }}
           >
             {unique.tail}
           </motion.span>
         </motion.div>
         <motion.p
-          className="relative mt-[clamp(1.5rem,4vw,3rem)] font-magic text-[clamp(1.6rem,3.2vw,2.6rem)]"
+          className="relative mt-[clamp(1.5rem,4vw,3rem)] px-(--gutter) text-center font-magic text-[clamp(1.6rem,3.2vw,2.6rem)]"
           style={{ opacity: captionOpacity }}
         >
           {unique.caption}

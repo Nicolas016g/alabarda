@@ -68,7 +68,7 @@ export function CaseModal({
         data-lenis-prevent
         className="relative h-full overflow-y-auto overscroll-contain"
       >
-        <div className="mx-auto grid min-h-full w-(--shell) grid-cols-1 gap-[clamp(2rem,4vw,4rem)] py-[calc(var(--header-h)+1.5rem)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="mx-auto grid min-h-full w-(--shell) grid-cols-1 gap-[clamp(2rem,4vw,4rem)] pt-[calc(var(--header-h)+1.5rem)] pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-[calc(var(--header-h)+1.5rem)]">
           <motion.div
             className="relative self-start lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]"
             initial={{ opacity: 0, y: 40, rotate: -2 }}
@@ -85,7 +85,7 @@ export function CaseModal({
                 className="h-auto max-h-[72svh] w-full object-contain"
               />
             </div>
-            <Sparkle className="absolute -top-4 -right-4 size-8 text-paper" />
+            <Sparkle className="absolute -top-3 -right-2 size-8 text-paper sm:-top-4 sm:-right-4" />
           </motion.div>
 
           <motion.div

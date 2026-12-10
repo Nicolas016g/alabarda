@@ -15,6 +15,7 @@ const PROBE_Y = 36;
 export function Navbar() {
   const pathname = usePathname();
   const [theme, setTheme] = useState<SectionTheme>("light");
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -22,6 +23,7 @@ export function Navbar() {
     const update = () => {
       frame = 0;
       setTheme(sectionThemeAt(window.innerWidth / 2, PROBE_Y));
+      setScrolled(window.scrollY > 8);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -55,6 +57,12 @@ export function Navbar() {
   }, [open]);
 
   const color = theme === "dark" || open ? "text-paper" : "text-electric";
+  const backdrop =
+    scrolled && !open
+      ? theme === "dark"
+        ? "bg-night/85 backdrop-blur-md border-b border-paper/10"
+        : "bg-paper/85 backdrop-blur-md border-b border-electric/10"
+      : "border-b border-transparent";
   const links = [...nav.left, ...nav.right];
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -63,7 +71,7 @@ export function Navbar() {
     <>
       <header
         data-navbar
-        className={`fixed inset-x-0 top-0 z-[90] transition-colors duration-500 ${color}`}
+        className={`fixed inset-x-0 top-0 z-[90] transition-colors duration-300 ${color} ${backdrop}`}
       >
         <nav className="mx-auto grid h-(--header-h) w-(--shell-wide) grid-cols-[1fr_auto_1fr] items-center">
           <ul className="hidden items-center justify-around nav:flex">
@@ -100,7 +108,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="menu-mobile"
-            className="justify-self-end font-display text-[0.72rem] font-semibold uppercase tracking-[0.24em] nav:hidden"
+            className="justify-self-end py-2 pl-3 -mr-1 font-display text-[0.72rem] font-semibold uppercase tracking-[0.24em] transition-transform duration-200 active:scale-95 nav:hidden"
           >
             [ {open ? nav.closeLabel : nav.menuLabel} ]
           </button>
@@ -111,26 +119,30 @@ export function Navbar() {
         {open && (
           <motion.div
             id="menu-mobile"
-            className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-electric text-paper nav:hidden"
+            className="fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-y-auto bg-electric px-6 py-20 text-paper nav:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
           >
             <StarField count={22} seed={31} className="text-paper/70" />
             <ul className="relative flex flex-col items-center gap-4">
               {links.map((l, i) => (
                 <motion.li
                   key={l.href}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 22 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 + i * 0.07, duration: 0.6 }}
+                  transition={{
+                    delay: 0.14 + i * 0.05,
+                    duration: 0.45,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
                     aria-current={isActive(l.href) ? "page" : undefined}
-                    className="font-magic text-[clamp(3rem,15vw,5rem)] leading-none aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-[0.12em]"
+                    className="font-magic text-[clamp(2.2rem,12vw,4.5rem)] leading-none aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-[0.12em]"
                   >
                     {l.label}
                   </Link>
@@ -158,15 +170,21 @@ function NavLink({
       <Link
         href={href}
         aria-current={active ? "page" : undefined}
-        className="group relative font-display text-[0.72rem] font-semibold uppercase tracking-[0.24em]"
+        className="group relative inline-flex items-center py-1 font-display text-[0.72rem] font-semibold uppercase tracking-[0.24em]"
       >
-        <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1">
+        <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-1">
           [
         </span>
-        <span className="mx-1 underline decoration-transparent underline-offset-[0.5em] transition-[text-decoration-color] duration-300 group-aria-[current=page]:decoration-current">
+        <span className="relative mx-1">
           {children}
+          <span
+            aria-hidden
+            className={`absolute -bottom-1 left-0 h-px w-full origin-left bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+            }`}
+          />
         </span>
-        <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+        <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
           ]
         </span>
       </Link>

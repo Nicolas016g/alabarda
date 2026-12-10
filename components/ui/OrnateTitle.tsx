@@ -19,16 +19,16 @@ export function OrnateTitle({
     >
       <Flourish
         seed={seed}
-        className="hidden h-auto w-[clamp(7rem,24vw,22rem)] shrink md:block"
+        className="hidden h-auto w-[clamp(4.5rem,18vw,22rem)] min-w-0 shrink md:block"
       />
-      <Tag className="font-magic text-[clamp(3.4rem,8.5vw,7.5rem)] leading-[0.95] font-normal whitespace-nowrap tracking-normal">
+      <Tag className="font-magic text-[clamp(2.6rem,8vw,7.5rem)] leading-[0.95] font-normal whitespace-nowrap tracking-normal">
         {initial}
         {rest}
       </Tag>
       <Flourish
         seed={seed + 11}
         flip
-        className="hidden h-auto w-[clamp(7rem,24vw,22rem)] shrink md:block"
+        className="hidden h-auto w-[clamp(4.5rem,18vw,22rem)] min-w-0 shrink md:block"
       />
     </div>
   );

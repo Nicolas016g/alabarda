@@ -12,7 +12,7 @@ export function Footer() {
     >
       <div className="mx-auto grid w-(--shell-wide) gap-10 border-t border-paper/20 pt-14 pb-10 md:grid-cols-[auto_1fr]">
         <AMark className="size-12" title="Alabarda" />
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {footer.columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h2 className="font-display text-[0.66rem] font-semibold uppercase tracking-[0.26em] text-paper/60">
@@ -37,7 +37,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto flex w-(--shell-wide) flex-col justify-between gap-2 border-t border-paper/20 py-5 text-[0.72rem] text-paper/65 sm:flex-row">
+      <div className="mx-auto flex w-(--shell-wide) flex-col justify-between gap-2 border-t border-paper/20 pt-5 pb-24 text-[0.72rem] text-paper/65 sm:flex-row sm:pb-6 sm:pr-20 md:pr-24">
         <span>
           © {new Date().getFullYear()} {footer.rights}
         </span>

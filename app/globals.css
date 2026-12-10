@@ -193,6 +193,11 @@
     color: #fff;
   }
 
+  [data-custom-cursor="on"],
+  [data-custom-cursor="on"] * {
+    cursor: none !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -19,7 +19,7 @@ export function ContactHero() {
           <span className="block font-magic text-[1.2em] font-normal normal-case leading-[0.9] tracking-normal text-(--accent)">
             {contactPage.accent}
           </span>
-          <Sparkle className="absolute -top-4 -right-10 size-10 text-(--accent)/40 animate-twinkle" />
+          <Sparkle className="absolute -top-3 -right-4 size-7 text-(--accent)/40 animate-twinkle sm:-top-4 sm:-right-10 sm:size-10" />
         </h1>
         <p className="mt-6 max-w-[46ch] text-[clamp(1rem,1.3vw,1.1rem)] leading-relaxed text-ink/70">
           {contactPage.text}
